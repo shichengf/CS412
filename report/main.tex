@@ -103,7 +103,7 @@ For interpretation, on a benchmark with known supports our decoder reaches a sup
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.82\columnwidth]{figs/concept.pdf}
+\includegraphics[width=0.72\columnwidth]{figs/concept.pdf}
 \caption{A dynamic environment as a path in mechanism space. Each vertex is an atomic mechanism with its own transition matrix. A gradual transition is a path through the interior, described by time-varying mixing weights. A model with discrete regimes sees only the endpoints and cannot tell the two paths apart.}
 \label{fig:simplex}
 \end{figure}
@@ -196,7 +196,7 @@ Guarantee & Thms.~\ref{thm:pointwise}, \ref{thm:smooth} & Prop.~\ref{prop:nofp},
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figs/pipeline.pdf}
+\includegraphics[width=0.96\textwidth]{figs/pipeline.pdf}
 \caption{Overview. Stage~1 learns identifiable latents with a regime-conditioned transition prior. Stage~2 freezes the encoder and adds one of two readouts: a projection that tracks the mixing weights of a transition, or an additive decoder whose influence matrix names the observed variables behind the latent that changes. Observed variables that behave differently in the two regimes are drawn in teal.}
 \label{fig:pipeline}
 \end{figure*}
@@ -431,7 +431,7 @@ TDRL scores zero, and thresholding its influence map afterwards only reaches $0.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figs/interp_rna.pdf}
+\includegraphics[width=0.92\textwidth]{figs/interp_rna.pdf}
 \caption{An RNA hairpin. (a)~The molecule and its three structural regions. (b)~Regime shift (Cohen's $d$) of each learned latent; $z_3$ is selected. (c)~Influence of the selected latent on each of the 28 features, for our decoder and for a dense decoder. (d)~Precision of the eight most influenced features against the Loop.}
 \label{fig:interp_rna}
 \end{figure*}
@@ -447,7 +447,7 @@ Measured as the precision of the eight most influenced features against the Loop
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figs/interp_protein.pdf}
+\includegraphics[width=0.90\textwidth]{figs/interp_protein.pdf}
 \caption{A three-helix protein and four further domains. (a)~Number of the 40 most influenced features that lie in helix H1, which holds 40 of the 132 features; the dashed line is the chance level. (b)~Ratio between the largest and second-largest regime shift among components. SPCA is Sparse PCA with a strong or a weak penalty. (c)~Ratio between the mean influence on the expected group of variables and on the runner-up group, shown as the range over three runs per domain. The expected group ranked first in all runs.}
 \label{fig:interp_protein}
 \end{figure*}
@@ -472,7 +472,7 @@ Its mean influence is up to twice that of the runner-up group for the tokamak an
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figs/own_runs.pdf}
+\includegraphics[width=0.80\textwidth]{figs/own_runs.pdf}
 \caption{Runs of our compact implementation on a laptop CPU. (a)~Mixing weights along a path through three of five regimes, recovered after endpoint calibration (solid) and true (dashed). (b)~True supports of the double-well benchmark and the influence matrix recovered by the additive decoder. Each row shows the learned latent matched to that factor, normalized by its maximum.}
 \label{fig:own}
 \end{figure*}
@@ -482,10 +482,12 @@ To check that the two readouts do not depend on that scale, we wrote a compact i
 It simulates its own data and runs on a laptop CPU in about ten minutes per experiment.
 For tracking, the model is trained on $20{,}000$ windows from each of five regimes and tested on a path through three of them.
 It reaches an MCC of $0.970$ and a weight correlation of $0.967$ after smoothing, against $0.874$ before, and Fig.~\ref{fig:own}(a) shows the recovered path.
+A discrete-switching readout on the same latents reaches $0.388$ with hard and $0.724$ with soft assignment.
 For interpretation, the double-well system is simulated with 32 short chains, about a quarter of the data used above.
 The model reaches an MCC of $0.943$ and a support precision of $0.889$.
 The three latents with the largest regime shift are matched to the three factors that drive the regime, and the recovered influence matrix follows the block structure of the true supports (Fig.~\ref{fig:own}(b)).
 The recovered supports are sparser than the true ones: every latent finds a part of its block rather than all of it.
+On this small, exactly additive benchmark the dense decoder of Stage~1, probed in the same way, also ranks the right observations first (support precision $1.0$), but only $62\%$ to $78\%$ of its influence falls on the true support, against $99\%$ for the additive decoder.
 
 % =====================================================================
 \section{Discussion}
@@ -541,8 +543,7 @@ All three members worked out the problem formulation and went through the proofs
 Shicheng Fan implemented the shared first stage and the interpretation readout (Sec.~\ref{sec:interp}), ran its experiments, and integrated the two parts in the code and in this report.
 Jie Yang worked on the tracking part (Sec.~\ref{sec:track}): the transition paths of the synthetic benchmark, the discrete-switching baseline, and, together with Shicheng Fan, the tracking experiments.
 Honghui Bao wrote the intermediate report, the literature survey (Sec.~\ref{sec:related}), and the problem setup (Sec.~\ref{sec:problem}), and extended the compact implementation (Sec.~\ref{sec:own}) with the dense-decoder baseline for the interpretation readout, the unit tests, and the plots of the influence matrices.
-
-The proposal, both reports, and the code are maintained at \url{https://github.com/shichengf/CS412}.
+The proposal, both reports, and the code are maintained at \href{https://github.com/shichengf/CS412}{\texttt{github.com/shichengf/CS412}}.
 
 \nocite{fan2026mosaic,fan2026trace}
 {
