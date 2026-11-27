@@ -98,6 +98,13 @@ the factors `x`, `z1` and `z2`, the three factors that drive the regime, and the
 influenced observations are `[3, 2, 4]`, `[8, 6, 5]` and `[12, 9, 6]`, against true
 supports `[0-4]`, `[5-8]` and `[4, 9-12]`.
 
+The same runs give the following for the comparison methods. In tracking, the
+discrete-switching baseline reaches a weight correlation of 0.388 with hard and 0.724
+with soft assignment. In interpretation, the dense Stage 1 decoder also ranks the right
+observations first on this small, exactly additive benchmark (support precision 1.000,
+raw and thresholded), but it is less concentrated: 62% to 78% of the influence of each of
+the three latents falls on its true support, against 99% for the additive decoder.
+
 ## Tracking experiment in more detail
 
 `run_tracking.py` trains Stage 1 on windows from the pure regimes, builds the differential
